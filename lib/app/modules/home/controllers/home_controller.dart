@@ -12,7 +12,6 @@ class HomeController extends GetxController {
   final selectedCategory = ''.obs;
   final isLoading = true.obs;
   final searchQuery = ''.obs;
-  final searchController = TextEditingController();
   final displayName = 'Guest'.obs;
   final isGuest = true.obs;
   final isLoggedIn = false.obs;
@@ -86,11 +85,5 @@ class HomeController extends GetxController {
 
   void logout() {
     Get.find<AuthController>().logout();
-  }
-
-  @override
-  void onClose() {
-    searchController.dispose();
-    super.onClose();
   }
 }

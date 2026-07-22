@@ -125,14 +125,13 @@ class HomeView extends GetView<HomeController> {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       child: TextField(
-        controller: controller.searchController,
         style: const TextStyle(color: kPrimary),
         decoration: InputDecoration(
           hintText: 'Search products...',
           hintStyle: TextStyle(color: kSecondary.withOpacity(0.5)),
           prefixIcon: Icon(Icons.search, color: kSecondary, size: 20),
           suffixIcon: Obx(() => controller.searchQuery.value.isNotEmpty
-              ? IconButton(icon: Icon(Icons.close, size: 16, color: kSecondary), onPressed: () { controller.searchController.clear(); controller.searchQuery.value = ''; })
+              ? IconButton(icon: Icon(Icons.close, size: 16, color: kSecondary), onPressed: () { controller.searchQuery.value = ''; })
               : const SizedBox.shrink()),
           filled: true,
           fillColor: Colors.white,

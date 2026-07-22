@@ -48,6 +48,8 @@ class AuthController extends GetxController {
       currentUserName.value = ApiService.userName ?? '';
       currentUserEmail.value = ApiService.userEmail ?? '';
 
+      emailController.clear();
+      passwordController.clear();
       Get.offAllNamed(Routes.HOME);
     } on ApiException catch (e) {
       showSnackbar('Login Failed', e.message, isError: true);
