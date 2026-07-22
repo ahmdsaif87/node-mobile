@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:node_mobile/main.dart';
 import 'package:node_mobile/app/widgets/skeletons.dart';
+import 'package:node_mobile/app/routes/app_pages.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:node_mobile/app/utils/currency.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:node_mobile/app/services/api_service.dart';
 import '../controllers/profile_controller.dart';
 import '../../../data/models/address_model.dart';
 
@@ -19,6 +21,23 @@ class ProfileView extends GetView<ProfileController> {
       appBar: AppBar(title: const Text('Profile'), centerTitle: true),
       body: Obx(() {
         if (controller.isLoading.value) return const Center(child: CircularProgressIndicator(color: kAccent));
+        if (!ApiService.isLoggedIn) {
+          return Center(
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(Icons.lock_outline, size: 64, color: Colors.grey.shade300),
+              const SizedBox(height: 16),
+              const Text('Sign in to view profile', style: TextStyle(fontSize: 16, color: kSecondary)),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () => Get.offNamed(Routes.LOGIN),
+                style: ElevatedButton.styleFrom(backgroundColor: kAccent, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+                child: const Text('Sign In', style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+              const SizedBox(height: 8),
+              TextButton(onPressed: () => Get.offNamed(Routes.HOME), child: const Text('Back to Home', style: TextStyle(color: kAccent))),
+            ]),
+          );
+        }
         return RefreshIndicator(
           onRefresh: () async { controller.loadProfile(); controller.fetchAddresses(); await Future.delayed(const Duration(milliseconds: 500)); },
           child: SingleChildScrollView(

@@ -145,6 +145,7 @@ class HomeView extends GetView<HomeController> {
   }
 
   Widget _buildBanner() {
+    final isGuest = controller.isGuest.value;
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       height: 120,
@@ -168,7 +169,10 @@ class HomeView extends GetView<HomeController> {
               children: [
                 const Text('NØDE Electronics', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 1)),
                 const SizedBox(height: 4),
-                Text('Premium electronics with fast delivery', style: TextStyle(fontSize: 11, color: Colors.white.withOpacity(0.85))),
+                Text(
+                  isGuest ? 'Browse products and add to cart.\nSign in to checkout.' : 'Premium electronics with fast delivery',
+                  style: TextStyle(fontSize: 11, color: Colors.white.withOpacity(0.85), height: 1.3),
+                ),
               ],
             ),
           ),

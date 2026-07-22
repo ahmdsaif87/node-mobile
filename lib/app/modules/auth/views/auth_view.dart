@@ -44,7 +44,20 @@ class AuthView extends GetView<AuthController> {
                     child: controller.isLoading.value ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Text('Sign In', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                   ),
                 )),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 44,
+                  child: OutlinedButton(
+                    onPressed: controller.loginAsGuest,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: kSecondary,
+                      side: BorderSide(color: kBorder),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
+                    child: const Text('Continue as Guest', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                  ),
+                ),
+                const SizedBox(height: 20),
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Text("Don't have an account?", style: TextStyle(color: kSecondary, fontSize: 13)),
                   TextButton(onPressed: () => Get.toNamed('/register'), child: Text('Sign Up', style: TextStyle(color: kAccent, fontWeight: FontWeight.bold, fontSize: 13))),

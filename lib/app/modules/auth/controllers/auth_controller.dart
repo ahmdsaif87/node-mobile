@@ -99,6 +99,8 @@ class AuthController extends GetxController {
 
   void loginAsGuest() {
     isLoggedIn.value = false;
+    currentUserName.value = '';
+    currentUserEmail.value = '';
     Get.offAllNamed(Routes.HOME);
   }
 
